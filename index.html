@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta property="og:image" content="https://graph-dream.github.io/static/figures/front.webp" />
-    <meta property="og:title" content="MERGeD · Multi-Embodiment Robotic Retargeting via Guided Diffusion Model"/>
+    <meta property="og:title" content="Graph-Retarget · Multi-Embodiment Robotic Retargeting via Guided Diffusion Model"/>
     <meta property="og:url" content="https://graph-dream.github.io/"/>
     <meta property="og:image:width" content="2272"/>
     <meta property="og:image:height" content="862"/>
 
 
-    <title>MERGeD · Multi-Embodiment Robotic Retargeting via Guided Diffusion Model</title>
+    <title>Graph-Retarget · Multi-Embodiment Robotic Retargeting via Guided Diffusion Model</title>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ3PYPGJRH"></script>
     <script>
@@ -55,7 +55,7 @@
         <div class="container is-max-widescreen">
             <!-- <div class="columns is-centered"> -->
             <div class="column has-text-centered">
-                <h1 class="title is-1 publication-title">MERGeD · Multi-Embodiment Robotic Retargeting via Guided Diffusion Model</h1>
+                <h1 class="title is-1 publication-title">Graph-Retarget · Multi-Embodiment Robotic Retargeting via Guided Diffusion Model</h1>
             </div>
         </div>
     </div>
@@ -84,30 +84,27 @@
             <div class="publication-links">
                 <a class="external-link button is-normal is-rounded" href="https://ieeexplore.ieee.org/document/11704395">IEEE Paper</a>
                 <a class="external-link button is-normal is-rounded" href="https://arxiv.org/abs/2505.20857">arXiv</a>
-                <a class="external-link button is-normal is-rounded" href="https://youtu.be/FW1xItq41Mk">Video</a>
+                <a class="external-link button is-normal is-rounded" href="#case-video">CASE Video</a>
                 <a class="button is-normal is-rounded" href="#BibTeX">BibTeX</a>
             </div>
         </div>
     </div>
 </section>
 
-<section class="hero teaser">
+<section class="hero teaser" id="case-video">
     <div class="container is-max-desktop">
-        <div class="hero-body">
-
-            <div class="column is-centered has-text-centered">
-            <!--img src="static/figures/dragon_morelight2 (1).png" alt="breakdancing dragons" width="80%"/>
-            </div-->
-            <video id="teaser" autoplay muted loop playsinline height="100%">
-                    <source src="./static/videos/First/teaser.mp4" type="video/mp4">
-             </video>
+        <div class="hero-body has-text-centered">
+            <video controls playsinline preload="metadata" width="1280" height="720"
+                   poster="static/figures/front.webp" aria-label="IEEE CASE 2026 project video">
+                <source src="CASE_video.mp4" type="video/mp4">
+                <a href="CASE_video.mp4">Download the CASE video</a>
+            </video>
             <h2 class="subtitle has-text-centered">
-                MERGeD (Multi-Embodiment Retargeting with Guided Diffusion) transfers reference motions across robots with different skeletons, including humanoids and a biped without arms.
+                Graph-Retarget transfers reference motions across robots with different skeletons, including humanoids and a biped without arms.
             </h2>
         </div>
     </div>
 </section>
-
 
 <section class="section hero is-light">
     <div class="container is-max-desktop">
@@ -120,33 +117,6 @@
                         The retargeting of diverse and kinematically feasible reference trajectories from human demonstrations facilitates the transfer of human skills to robots, thereby simplifying the learning of complex tasks. However, existing motion retargeting pipelines are heavily tied to specific skeletons with individually hand-crafted settings, which limits scalability across heterogeneous embodiments. In this work, our unified framework transfers given reference motions to multiple heterogeneous robots via a transformer-based diffusion model. We represent robotic skeletons as graph structures, enabling effective extraction of topological and geometrical properties via customized attention mechanisms. Due to the scarcity of high-quality motion datasets for diverse robots, we guide the diffusion model with energy-based retargeting losses. Experiments across heterogeneous robots validate the effectiveness of our unified kinematically feasible retargeting framework on controllable kinematic structures, unseen embodiments, diverse motion domains, and sim-to-sim whole-body tracking tasks.
                     </p>
                 </div>
-            </div>
-        </div>
-        <!--/ Abstract. -->
-    </div>
-</section>
-
-
-<section class="section hero">
-    <div class="container is-max-desktop">
-        <!-- Abstract. -->
-        <div class="columns is-centered has-text-centered">
-            <div class="item">
-                <p style="margin-bottom: 30px">
-                    <!-- public SIGA -->
-                    <!--iframe width="720" height="405" src="https://www.youtube.com/embed/7mA14Jp9QNc"
-                        title="YouTube video player" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe-->
-                    <!-- anonymous SIGA-->
-                    <iframe width="720" height="405" src="https://www.youtube.com/embed/FW1xItq41Mk"
-                            title="YouTube video player" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen>
-                    </iframe>
-
-                </p>
             </div>
         </div>
         <!--/ Abstract. -->
@@ -192,7 +162,7 @@
                 <h2 class="title is-3">Multi-Embodiment Motion Retargeting</h2>
                 <div class="content has-text-justified">
                     <p>
-                        The paper evaluates five initial targets: G1, H1, Atlas, Oli and Tron1. On the same in-domain reference motions, mean global body position error is 0.0071 m on G1 and 0.012 m on H1, compared with 0.0056 m and 0.014 m for GMR. MERGeD produces lower average joint jerk on both robots.
+                        The paper evaluates five initial targets: G1, H1, Atlas, Oli and Tron1. On the same in-domain reference motions, mean global body position error is 0.0071 m on G1 and 0.012 m on H1, compared with 0.0056 m and 0.014 m for GMR. Graph-Retarget produces lower average joint jerk on both robots.
                     </p>
                 </div>
             </div>
@@ -537,7 +507,7 @@
                 <h3 class="subtitle is-4">(Link Length Aspect)</h3>
                 <div class="content has-text-justified">
                     <p>
-                        MERGeD demonstrates zero-shot generalization across embodiments with varying link lengths. The retargeted motion will be automatically adjusted to fit the specific link length, enabling better imitation of the reference motion.
+                        Graph-Retarget demonstrates zero-shot generalization across embodiments with varying link lengths. The retargeted motion will be automatically adjusted to fit the specific link length, enabling better imitation of the reference motion.
                     </p>
                 </div>
             </div>
@@ -577,7 +547,7 @@
                 <h3 class="subtitle is-4">(Joint Correspondence Aspect)</h3>
                 <div class="content has-text-justified">
                     <p>
-                        MERGeD demonstrates zero-shot generalization across embodiments with controllable joint correspondences. The retargeted motions can be automatically adjusted to align with the specified joint mappings.
+                        Graph-Retarget demonstrates zero-shot generalization across embodiments with controllable joint correspondences. The retargeted motions can be automatically adjusted to align with the specified joint mappings.
                     </p>
                 </div>
             </div>
@@ -617,7 +587,7 @@
                 <h3 class="subtitle is-4">(Model Adaptation for New Embodiments)</h3>
                 <div class="content has-text-justified">
                     <p>
-                        To adapt MERGeD to Talos and Valkyrie, we add their skeleton graphs to the original training set and continue training for about five hours on one RTX 4090. On in-domain motions, mean global body position error is 0.014 m for Talos and 0.015 m for Valkyrie.
+                        To adapt Graph-Retarget to Talos and Valkyrie, we add their skeleton graphs to the original training set and continue training for about five hours on one RTX 4090. On in-domain motions, mean global body position error is 0.014 m for Talos and 0.015 m for Valkyrie.
                     </p>
                 </div>
             </div>
