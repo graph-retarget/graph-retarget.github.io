@@ -159,7 +159,7 @@
                     <p>
                         The paper evaluates five initial targets: G1, H1, Atlas, Oli and Tron1. On the same in-domain reference motions, mean global body position error is 0.0071 m on G1 and 0.012 m on H1, compared with 0.0056 m and 0.014 m for GMR. Graph-Retarget produces lower average joint jerk on both robots.
                     </p>
-                    <p>Select a clip to play it, or select its label to open the MP4 directly.</p>
+                    <p>Clips play silently as you scroll. Select a label to open the MP4 directly.</p>
                 </div>
             </div>
         </div>
@@ -1159,14 +1159,22 @@
 
 <script>
     if ('IntersectionObserver' in window) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const pendingStarts = new WeakMap();
         const observer = new IntersectionObserver(entries => {
-            for (const {target: video, isIntersecting} of entries) {
-                if (!isIntersecting && video.currentSrc) {
+            for (const {target: video, intersectionRatio} of entries) {
+                clearTimeout(pendingStarts.get(video));
+                if (intersectionRatio < 0.2) {
                     video.pause();
                     if (video.networkState === video.NETWORK_LOADING) video.load();
+                } else if (!reducedMotion.matches) {
+                    // Skip clips that pass through the viewport during a quick scroll.
+                    pendingStarts.set(video, setTimeout(() => {
+                        video.play().catch(() => {}); // Native controls support manual playback.
+                    }, 180));
                 }
             }
-        });
+        }, {threshold: 0.2});
         document.querySelectorAll('.experiment-clip').forEach(video => observer.observe(video));
     }
 </script>
