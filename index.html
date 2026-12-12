@@ -90,7 +90,7 @@
 <section class="hero teaser" id="case-video">
     <div class="container is-max-desktop">
         <div class="hero-body has-text-centered">
-            <video controls playsinline preload="metadata" width="1280" height="720"
+            <video controls playsinline preload="none" width="1280" height="720"
                    poster="static/figures/front.webp" aria-label="IEEE CASE 2026 project video">
                 <source src="CASE_video.mp4" type="video/mp4">
                 <a href="CASE_video.mp4">Download the CASE video</a>
@@ -160,6 +160,7 @@
                     <p>
                         The paper evaluates five initial targets: G1, H1, Atlas, Oli and Tron1. On the same in-domain reference motions, mean global body position error is 0.0071 m on G1 and 0.012 m on H1, compared with 0.0056 m and 0.014 m for GMR. Graph-Retarget produces lower average joint jerk on both robots.
                     </p>
+                    <p>Select a clip to play it, or select its label to open the MP4 directly.</p>
                 </div>
             </div>
         </div>
@@ -1159,18 +1160,14 @@
 
 <script>
     if ('IntersectionObserver' in window) {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const observer = new IntersectionObserver(entries => {
-            for (const {target: video, intersectionRatio} of entries) {
-                if (intersectionRatio < 0.25) {
+            for (const {target: video, isIntersecting} of entries) {
+                if (!isIntersecting && video.currentSrc) {
                     video.pause();
-                } else if (!reduceMotion.matches) {
-                    video.play().catch(() => {
-                        // The native play button is available when autoplay is restricted.
-                    });
+                    if (video.networkState === video.NETWORK_LOADING) video.load();
                 }
             }
-        }, {threshold: 0.25});
+        });
         document.querySelectorAll('.experiment-clip').forEach(video => observer.observe(video));
     }
 </script>
