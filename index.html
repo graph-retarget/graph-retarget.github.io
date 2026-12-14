@@ -1173,31 +1173,44 @@
             return video.currentTime / video.duration || 0;
         }
 
-        function align(video, position) {
-            if (!Number.isFinite(video.duration) || video.seeking) return;
-            const gap = Math.abs(progress(video) - position);
-            // Treat opposite sides of a loop boundary as adjacent frames.
-            if (Math.min(gap, 1 - gap) * video.duration > 0.035) {
-                adjusting.add(video);
-                video.currentTime = position * video.duration;
-            }
+        function seekTo(video, position) {
+            if (!Number.isFinite(video.duration)) return;
+            const target = position * video.duration;
+            if (Math.abs(video.currentTime - target) < 0.01) return;
+            adjusting.add(video);
+            video.currentTime = target;
+        }
+
+        function matchSpeed(clip, correction = 0) {
+            // A few clips have different frame counts. Give them the same loop period.
+            const rate = leader.playbackRate * clip.duration / leader.duration;
+            const target = Math.min(16, Math.max(0.1, rate * (1 + correction)));
+            if (Math.abs(clip.playbackRate - target) > 0.005) clip.playbackRate = target;
         }
 
         function correctDrift() {
             if (!leader || leader.seeking || leader.readyState < 2) return;
+            const position = progress(leader);
             for (const clip of clips) {
-                if (clip !== leader && clip.readyState >= 2 && !clip.paused) {
-                    align(clip, progress(leader));
+                if (clip === leader || clip.paused || clip.seeking || clip.readyState < 2) continue;
+                // Measure the shortest distance across the loop boundary.
+                const offset = position - progress(clip);
+                const seconds = (offset - Math.round(offset)) * leader.duration;
+                if (Math.abs(seconds) > 0.25) {
+                    seekTo(clip, position);
+                } else {
+                    const correction = Math.abs(seconds) < 0.015 ? 0 : seconds * 0.8;
+                    matchSpeed(clip, correction);
                 }
             }
         }
 
         function join(clip) {
             if (!leader || clip.readyState < 2 || !Number.isFinite(leader.duration)) return;
-            // Match the duration of each loop, including clips with an extra frame.
-            const rate = leader.playbackRate * clip.duration / leader.duration;
-            if (Math.abs(clip.playbackRate - rate) > 0.001) clip.playbackRate = rate;
-            if (clip !== leader) align(clip, progress(leader));
+            if (clip !== leader) {
+                matchSpeed(clip);
+                seekTo(clip, progress(leader));
+            }
             if (clip.paused) {
                 clip.play().catch(() => {
                     // Keep native play controls available if the browser blocks autoplay.
@@ -1211,7 +1224,10 @@
             preparing = false;
             clearTimeout(bufferTimer);
             leader = first;
-            for (const clip of clips) join(clip);
+            leader.playbackRate = 1;
+            if (leader.readyState >= 2) {
+                for (const clip of clips) join(clip);
+            }
             syncTimer = setInterval(correctDrift, 150);
         }
 
@@ -1245,8 +1261,10 @@
         for (const clip of clips) {
             clip.addEventListener('canplay', () => {
                 if (clip === leader) {
-                    for (const other of clips) join(other);
-                } else if (leader) {
+                    for (const other of clips) {
+                        if (other.paused) join(other);
+                    }
+                } else if (leader && clip.paused) {
                     join(clip);
                 } else {
                     startWhenReady();
@@ -1258,12 +1276,18 @@
                 startGroup(clip);
             });
             clip.addEventListener('pause', () => {
-                if (leader && clip.paused && !clip.seeking) pauseGroup();
+                if (!leader || !clip.paused || clip.seeking) return;
+                pauseGroup();
+                for (const other of clips) {
+                    if (other !== clip) seekTo(other, progress(clip));
+                }
             });
             clip.addEventListener('seeking', () => {
                 if (adjusting.has(clip) || !clip.duration) return;
+                // Native looping also emits seeking at zero. Let the group clock handle it.
+                if (!clip.paused && clip.currentTime === 0) return;
                 for (const other of clips) {
-                    if (other !== clip) align(other, progress(clip));
+                    if (other !== clip) seekTo(other, progress(clip));
                 }
             });
             clip.addEventListener('seeked', () => adjusting.delete(clip));
