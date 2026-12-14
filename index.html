@@ -34,9 +34,8 @@
 
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
-        #case-video video, .experiment-clip { display: block; width: 100%; height: auto; }
-        #case-video video { aspect-ratio: 16 / 9; background: white; }
-        #case-video .subtitle { margin: 1rem 0 .5rem; }
+        .experiment-clip { display: block; width: 100%; height: auto; }
+        .publication-author-block .hero-body { padding-bottom: 2rem; }
         .comparison { padding: 2.5rem 1.5rem; text-align: center; }
         .comparison + .comparison { padding-top: .75rem; }
         .clip-grid {
@@ -105,21 +104,6 @@
                 <a class="external-link button is-normal is-rounded" href="https://ieeexplore.ieee.org/document/11704395">IEEE Paper</a>
                 <a class="external-link button is-normal is-rounded" href="https://arxiv.org/abs/2505.20857">arXiv</a>
             </div>
-        </div>
-    </div>
-</section>
-
-<section class="hero teaser" id="case-video">
-    <div class="container is-max-desktop">
-        <div class="hero-body has-text-centered">
-            <video controls playsinline preload="metadata" width="1280" height="720"
-                   poster="static/figures/front.webp" aria-label="IEEE CASE 2026 project video">
-                <source src="CASE_video.mp4?v=faststart" type="video/mp4">
-                <source src="static/videos/case/overview.mp4" type="video/mp4">
-            </video>
-            <h2 class="subtitle has-text-centered">
-                Graph-Retarget transfers reference motions across robots with different skeletons, including humanoids and a biped without arms.
-            </h2>
         </div>
     </div>
 </section>
@@ -193,60 +177,6 @@
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
-<section class="comparison">
-    <h3 class="title is-4">Kick</h3>
-    <div class="clip-grid six">
-            <figure>
-                <video class="experiment-clip" controls playsinline muted loop preload="none" width="660" height="360"
-                       aria-label="Kick — Reference" poster="data:image/webp;base64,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">
-                    <source src="static/videos/case/kick-reference.mp4" type="video/mp4">
-                    <source src="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@807bdab263ebc327961509383781807c8e600fdb/static/videos/case/kick-reference.mp4" type="video/mp4">
-                </video>
-                <figcaption><a href="static/videos/case/hd/kick-reference.mp4" aria-label="Open full-resolution Kick — Reference">Reference</a></figcaption>
-            </figure>
-            <figure>
-                <video class="experiment-clip" controls playsinline muted loop preload="none" width="660" height="360"
-                       aria-label="Kick — Oli" poster="data:image/webp;base64,UklGRl4DAABXRUJQVlA4IFIDAABwHACdASpKAbQAPpFGn0ylo6KioVM4ILASCWlulv+9/DMh6F/sf8Tg/x58lLd0ucwOUFaPeMH4gvxOie8NAgQIECBAgQIECBAgTcycGW9Ft9gousDoPsb/Yx3vxcYAMlI8nNRHadLw2GrcV47n9U2Uhp7xOfBijKQI6UUO+7r1YQoNaiLEPJqjgQIEBNih9ltDf0005Vk8LuIoA3Xox3bfkh4y+lmdUuFtVnx+76OZGei4BdRwDSsxKfLsv5gSgnLDPlsaPmN1wx0gvxOie8M+W1UFqQX4nRPZtqoLUgvkNy5cuXLly5cuXLlYAAD+/RQgAAANk6V+E9hugGkEYgz67MSjXwdNxKHRkZUxJ+JvT1cwxzW7yQJ2/oYanzs8MBrOzUnfwNT131dD0C2Q0gHXcHBZ58U44iILYxKwTl5joHULVJe455+oxVTbH/LVPYyNPqaJLf5EnN1+Xz6eActFtBKQXaPM79PjRP5w+PNRPA5jbOqPjckFDwP+KvC0nOAgm32IiXyj/0PTsqRHJ53geIkAPouxbDx6L9lIfPnYh3uGSrloWTTEsaV9dMi9uNUwT4Po3rEtNxBrO9Ga7rnZihvV6GX5IeVA1RjUxVq0xcH4WdvuvcPQFoDpQMwN4B6vlqUUAdjUbx0eXI978grkO5XdRVgH4XAMVzKo+wMC1I3l4IrHjlONWiWAuRGLtDjmNSpzGQYGQ57iH1RDnAAI4QHtGHsZk14jT1lTjA4Hzcs5Q+9lIQTHVgjQVA9ARTuvoZna3kI+IyKFl2M5VeA1ZHVnRe4Tr8rUrv7jcmnDVVMMWJSz8Fo9YiOSCIxaixe6S9rmbL8GP4qy7REtoy2CXes+aEQ+gP0yCZAhlrHxl44JLfILD2GNb2E3ucazSVU8DiAm8P8F7y/wWaBU0gKcqQqlm1SIQVSd/ZXoXUST+tnP2p3sDbALM1v0khOMZhPnEWvYXx7FutnTnhovKzcJ0pIUCTy22D976uaBsazSAPnRWXUFoUfyzuSRxL9NJUQ2SkEnjLiigaab54iabWEMiN1zHjgC0AH6q7P+C6rns1rlLdp9IcuXrFYVhNN102uAO+iatsk6GoXQKOuzCTYLaTF9uKoAAHUIAAEQgAAAAAAA">
-                    <source src="static/videos/case/kick-oli.mp4" type="video/mp4">
-                    <source src="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@807bdab263ebc327961509383781807c8e600fdb/static/videos/case/kick-oli.mp4" type="video/mp4">
-                </video>
-                <figcaption><a href="static/videos/case/hd/kick-oli.mp4" aria-label="Open full-resolution Kick — Oli">Oli</a></figcaption>
-            </figure>
-            <figure>
-                <video class="experiment-clip" controls playsinline muted loop preload="none" width="660" height="360"
-                       aria-label="Kick — Tron1" poster="data:image/webp;base64,UklGRp4CAABXRUJQVlA4IJICAACwGACdASpKAbQAPpFIoEylpCMioHVYOLASCWlL/3v4VjH9B/iGQ2g9yVI1ZTdiEfOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06dOnTp06kgakw25m20g/5bJgzIWsKIXwTe51aO89q4kLgHkosdbHoK990o+T+MOrFSDGObqDl1thWeXWiwKvek/s/mHMjb5xgE9lgBS/S1iZYmwQ3LN7BAf7FnTp06dOnTp06cC1qvYIECBAgQIECBAgQIECBAqcINdHsWdOm+AAD+/ivwAAAAADVyaEMDOLFNKFW+CAftRD6RDsJNWRNmflljMZRvtoHenIGNiOJVTzcc7piS3AQJJz6PKADOffGQpi/2qzIRFnKO+DCZmCpXeCwewxcThs4dK74RsKlPhEfO7bZFmx7tzUSXiIyZagfgg+JTMCGNiMIRoiZj/9ENWeyWdXIutvW4A+vstB7xaIhzZm/9kpn/J+c0BzBDoarly2i5Wa6nB1CWDg5ZV4rtheEzQGkpNXpwoVSberOZJUtWvch5afgBzjYflWS5tc8WqrDrDcER0CNcf9RIdEIYQBvtFr5FCql+zb2sb7T4PGi/yEYM1QwSq2v7D8shcrmu8prjQET8qEKfF3H21V/gDeZVs21RT/YcjolWTUdmRq/K0rPw2atL96dxg6AxCodfkTuoq8gwH1tBTVvJkRfSOXQ0bAsZLS5d0AJAjtCZumojrQL65EaR8K2n/w6FZkKJmr08qQDGqmYSewIBRPQlUdLEl3/HuqYhbv5ds05iqlFubR9bDZ3VRt8jqja2AZyDLJ7YHYqrJj32EQR/mdckcWHS6ADbF/RGrDksXmoClPdWwAACNQxV2/SAQ0dJxB+S4AAA">
-                    <source src="static/videos/case/kick-tron1.mp4" type="video/mp4">
-                    <source src="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@807bdab263ebc327961509383781807c8e600fdb/static/videos/case/kick-tron1.mp4" type="video/mp4">
-                </video>
-                <figcaption><a href="static/videos/case/hd/kick-tron1.mp4" aria-label="Open full-resolution Kick — Tron1">Tron1</a></figcaption>
-            </figure>
-            <figure>
-                <video class="experiment-clip" controls playsinline muted loop preload="none" width="660" height="360"
-                       aria-label="Kick — G1" poster="data:image/webp;base64,UklGRoADAABXRUJQVlA4IHQDAADwHACdASpKAbQAPpFIn0ylpCKioJQIULASCWlulv/oj/7Bcx/Qf4jgNoPjpKjNeJ2czuAu7WtsGbNByoL0kATOGOkF+J0T3hoECBAgQIECBAgTl1f/rzBykPfG2/AOipDkMgR7tTp6n6WYvANT46zk5nkpQ3/lQr/Uf4QZ+AZj7oesuGJ9T4tyg/nUocFK6tAgJr5otgTc9WSrV0yfluj1vYDaB9DptP9LvhRoszbP40OqnRNZvCSf507+/oeeIs9eLDXbhNqeJ0T3hoECBAgQIECBAgQICgTpu0XeJ0T3hoECBAWfyX3KcuXLly5cuEAA/v6KEAAAOwXEQP2/f/YCObpU5XNKjIhzJ+koIrqcJFpzHz2JN8gLaLk/0XuEDfmv1OnmaIQr/fI0uGxzbx34/xJliLfyvR+cYe2gHvmBOjmydZ1TVoJZX7NQxHAYlqqF5sd1mC0bRDLcKmOmEx7Gzg1V6Z60QTkjx8LANjFKjShoZOj4Qp9MU8/khPGqxq9kvr6Q1wlJ71XcoAmnmjLTS4Dr3MwoJrTIMetQ5BF0r2yFvrRM3PSHQYuxYNIBV7pCv2SGbdBrrOujIGBGQGNr2OLQawbIVtiE+mmgmSuARLufFYQSKlR1gQ9CRpItdIhCZNiUDdaHfxmBINOV1kUpkWIIiefcgevSqIMVp8zWLQPmFNXceSCB0Tfc6jMkgeao+c1G/9J77WTm4R6zpICys9cArv3zcDJE6fU+S5naF8N5crg96EoDEjdMwXTggC9PNAlahHMeYrZSIWi02nq04lLTk9X/ASz8RFtDMDFxUa3eBPD7me/DPpArRxIB+nb5ngSktyv4vgApGb1DvH9F/JqqFLs+JRbwOMChI9RRg2AMU66S+BIt4O/+bzfRaZjtpZSVwOcYGVq7er4BCyZdgG4jWxl/1P+UN2fJm+E7afpcMp32rArE8Uk+V2W53jbHVf76NHp+Kl2vWbYX3LAZ6S7Ru5/o43FHfoFhzvEVH9r717sFBljBetT/KCWFrgD8n18/sMBe0D7RUNvBucMUBBsYyEJvmPP8UNW5Ted+Ic5DszdTEPjasNClC7AibnRGwcTiSQhmiM0ElYwGPLvuv262nsrfZCVslFY/9yIZcOQAAX/g0Tkj/YU2xwQFBBPMmHO4f1D6YIAAAopSoKBIoAAAAA==">
-                    <source src="static/videos/case/kick-g1.mp4" type="video/mp4">
-                    <source src="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@807bdab263ebc327961509383781807c8e600fdb/static/videos/case/kick-g1.mp4" type="video/mp4">
-                </video>
-                <figcaption><a href="static/videos/case/hd/kick-g1.mp4" aria-label="Open full-resolution Kick — G1">G1</a></figcaption>
-            </figure>
-            <figure>
-                <video class="experiment-clip" controls playsinline muted loop preload="none" width="660" height="360"
-                       aria-label="Kick — Atlas" poster="data:image/webp;base64,UklGRkYEAABXRUJQVlA4IDoEAACwIACdASpKAbQAPpFIoUylpKMioLZocLASCWlulv+9/DQB2l/sf8U0D/kA9wCnwur2wRR07lcTKmG8YP+Xi9NNXWZeL0009uWeXk1j8Rb2R6x6eZeL001dghYwC+f5Nf67yrtj9MVGE3NRVeA+kpGs5qu2Wc9eQjS8FAu36H+iRdDCoGR1e3BIzWtzWYFaA1dohbD9qX75OWlguIp3/iuc4hi38wTWz1+deVuw5XZ/kpPpPZSD3yMtCUTv2vk0QB/Lt9v1a+5ct2KAQE3RKtBR5n9kUL75WptoEPQp1OtrfuzV1l/GB75ue1NXWZeL001dZl4vTTV1mXi9NNXWHqYQUY0wPfp5l4vTTV1mXVAA/v0wQACf5GZJNOVyqmAsZyGeyMdl7mEQVl7yGxLmPcjhT1AjRBFxjRMd8pmjDRi+fLCgapBfK++Opntxsy35/R/fLWxCwiXctnq8LB10MFtnNjyppswcCES/zloPgU2qeIMF3D2I2MUQ+e5Ff6O7NsUOk55BosRzYM+FCqfbEUAyunYj8Os8vAIz/ElXu6fSzCH7S2K1wU4IS+TC93gDYFN2dQP7NrmzLALDeqa00kmC8TtiMyqFKXFGACSdiDgwe/QSeF5QcGVf2S7f1vZ6In4y7cJmacMp8Q1tOBxep3m4GydrkCKAZrQLchmHRZcNDfBfYjRwk7+Ii7YpwZn8VcK7p/vlAgf91RnO1GyivWSlze+z2wKTS9WbMF8FUQTuReudOllzo3+bawiw9BT3jU1bHA23qQREGzsPMbextSLmwL/N2QnllOoGp4km+8iR/CGzaXlBIpPg4vzaW2/pAB71gL0mM0Otswdv6tV6NS1dU3wveH4sgwOfsxroowFQEKNkSR5PRWtauUDd28AsM7zzhFOkubYA/DP5yAKkOOAbVOvjqgGxSeLnAAiDIfECvu2g0V/s4HzQEtiLBt32c6QZHOWYy4VARfN97bvWgbOlZjr3X7VuH4xCZ5n/Uc1P1wCznb0C/txosecKQR/hBzbSBkCYlJAs8OWCL9m2fbYjRStyK/hq4M0GJMq/ciKiQRNJPURyPnt7FS42j4cTDhSiJEk+5q3lRHKk7Jzkgu8iXm9KvqsXPCelEkTmHxQu138tdXrSaqSpBUgFDjrPbrZpvNebwIASK9egqg8Cwu36VFuoMlOCqBeA+AFnCCGP9dqNGlueM0BkKdtwMTV+PRXttL1r9RA0u3LlG5O3kr6YJoQ+T3/BJGAUeQ2oVhyC83ejVQqH9ag5ATN8occDvjw2HTbHCkW0OpkVlPObhs3i6uRe7gzBuj1wrMLGlFis//BTCg3eBHGiiNViTDIEimedQGA1a/rO6qUE3rs/QvHD3Tfw2jpX8zNICmZW+iXSBGr1HyGuXWo/V3YXf+ykzX2FOdACyIrMZWABacaNAAAAAtCFV7sgAAAAAA==">
-                    <source src="static/videos/case/kick-atlas.mp4" type="video/mp4">
-                    <source src="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@807bdab263ebc327961509383781807c8e600fdb/static/videos/case/kick-atlas.mp4" type="video/mp4">
-                </video>
-                <figcaption><a href="static/videos/case/hd/kick-atlas.mp4" aria-label="Open full-resolution Kick — Atlas">Atlas</a></figcaption>
-            </figure>
-            <figure>
-                <video class="experiment-clip" controls playsinline muted loop preload="none" width="660" height="360"
-                       aria-label="Kick — H1" poster="data:image/webp;base64,UklGRiIEAABXRUJQVlA4IBYEAADwHwCdASpKAbQAPpFIokylpCMioTVYMLASCWlL/3v4j/H9B/hvA2g+HU//e+hP9UnxMUQ490XagV5NxQlAD+T+ZDncenvYN6WoMxBfip70kHuU5cuXLly5cuXLly5WNDmGeEPqAX4qe9JB7lgtDa2lFZmzet6c3MpqJWbflNuBHvZLtdrrBu4h5sndZM5HjZcLdAoo3iJldAgBoYQuHz3sBKYxXmiadGDdiwfm3V7u7ICxDFQt36BlEDCy74IOiHAzQI+ASTWI1ujt62GhB7/Xv+sNdQM6JpxNmmpIPcpztOG7HcClvfBfip70kHuU5cuXLhuuCl0t1wvxOpuuGOkF+KnvSMTDNwAA/v1DQAAAgpDWoqNnyhhfH+nt88RcS4e3f+Ly8cg7nlKE68jfh1jQHmfC9R8J2rQ/Ao3dAvP+Ce8+CDXKtmlh6uvLxiJOob2lMmegVd7N81J2wQPRH1yDT+UoJC5TmQMWutgLmehSn61KXZmF1IcdO4Xn0XzJVTJpr6XTFB3w1hTAFeAWFcZILDNJNjxXdKPLKkkHCi8IRXwdFJGasj4a/Z+zHAbnjcS5ENkWPp63NSOp4+Vc7TuoSqAPPwHW6jHcgynK5io4II7BI6OokzyLSWZsWp8p3B4jTzMDdDAoPCX5tipxQR/aSWUAUAZ0486uiz00EX5xU3CGU72/o/rjIgTE6LiGn6hvLWXPZ4vDPEggHz3kyJ6ZhDd/iV+zymOP4sqgZfszzkJds0I9B6gBSyv9InAOvc9bHwGdSTjZauqYAtx/bk40dfS2ZjVetYSkHtQ7U72LOdfQnU8vCB+pZggUz+xs1wZWZ/EUEuFKENjMZPwvpnlqDRK+hWBZEeEHAJjEqHK6gl6xomGtRPg2uiD7/3ihi7J+mFrnPbWWlYHGAbpF2p/Tt08NOsKdz2vO1tZkeZ8/6sSlM8ALIhlhryyZrNVzn0czLEjuHc4dn/1E7q8B9A0qS7fEsCbIiBpeprqud1aBAc23RzxqobG+6GsX6tO0q3MYQl9/p7NL/kRNxWD0M1Byoau3alqXf04F1OwnYCE0XNrDcFRsqgXfdjoqj8zgjRprSabYov8GNGJr96J00r+75i828qpPxDTGf338sOsCzf0/hWuksGTHy3pXJ3rdAUPjxZCWf3g3/fYRZRVcxoFXLdfOwUk9gylFiecm04LguHBPg9kr8VfcZP0sOSNKxcXw9KzxajjljC5A6qPFfYnnzsm+Je32QBhi1LEsuaQ1GCPHq+Cibxqlu0V1rHHWnj+786txjhWFfe/e0fPC9WfVFY1hkWg8R6w48XM2yCTz/Qc4WhZjm56GexPpr4Z3M3cWbxZyVwnhls6AQjZClrBR1GQoAQwc4c2i+9E7haVKoBw00gAAAA==">
-                    <source src="static/videos/case/kick-h1.mp4" type="video/mp4">
-                    <source src="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@807bdab263ebc327961509383781807c8e600fdb/static/videos/case/kick-h1.mp4" type="video/mp4">
-                </video>
-                <figcaption><a href="static/videos/case/hd/kick-h1.mp4" aria-label="Open full-resolution Kick — H1">H1</a></figcaption>
-            </figure>
     </div>
 </section>
 
@@ -447,36 +377,6 @@
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
-<section class="comparison">
-    <h3 class="title is-4">Kick</h3>
-    <div class="clip-grid trio">
-            <figure>
-                <video class="experiment-clip" controls playsinline muted loop preload="none" width="360" height="150"
-                       aria-label="Kick — Reference" poster="data:image/webp;base64,UklGRloDAABXRUJQVlA4IE4DAADQJACdASogAXgAPqlUoU6mJSKiIJgMCMAVCWlu3WB0QeswvWD2c5NR6/LxQo19F8y8vFCjXsaOXBkCcL8vFCjXl67tL8HmOQ4K7gOwBOxGeIcyCjX0Xw2oE99+zaur/31TIDs0au39PYzPfsTuQToyWZfNv9Xd6AM3V4gTtNEZ/U3247Ap8cgA/WEiHBY1DodMA/qdgTuKaLhNYHGBz2CQObZpsv8LTE9p7PhsiKtdYMFgPMJDPHZZppBELjkL4sWlklbQhEupwp+m3fEflMXbNeJCXSUTNR4pvOxvbbYbOx3IJkumD70+8irCPtUy1JNpMF6nlArDpW6IRX8PSOHAqk120fo0w3ax7yVoeuJTcYyxedDu+rX477K8fybUEyue+CRCb4afuZ1wZyEwewgA/vlYQAOC3+fPzfc7V542mDpq3RT37BtFHRvwG8H8ROfaMml67f+uckx0PxXC/HkfPv7yCqQ8Vvd1wD916mmTYW0dWImqHrda/N2cGkrJnNxKlfKvyDtmnnb77GLMvMSwJZNcb2NZOgRiuOOwLwB0r2qlHWNWZT18BjndwifBL/VLWqcDDCcLQEHa4GuKf3kE7/azO+vtlx56MYBGZKEKTo62kub+NKKdzOfJ9q6DBYHuA30S5GEO7pdXP7pCwM3ec7/Kxb8S7DyPx/ILAL0hAnjVnI9X+qXPsR+NKqRb/OMREY0Rd+m/E0g0ZDVedQlCUrsUM+Xo/Ufyxq/+N71pYelZX+H0XKA+tVC/36ERP/6FyZZtbFvNZLl1nYTRcKwDvDNZMXAa+b8rwyfJqyNWgAe+eWfBYPVLpeV8OPZPaueqyxf2rTsnqloynqUxdbrPVbAN2F0hyOjDv2PY9oNbmUnCRHTyPT5kHH+D+e8G0WPO49rkqstM+bzbdfEphYKrjKoYGz1uFd7HlTrfwA9ZO2+3QX96dt3HgSnnkIS7esi8WvwdgO3mdRgt7YQHiKpPtH4YGs7LgG6rWEvfsm6n60/F/cRdVFs8nxvCFtLj5OTwXd6xOwQ8i20pWjYFhk0P1GUU8Qzjd3HR0kRijgyjSLAWozZOKyMjzEd5wOBcC+kx957ZmhQNk8nH7kWb4BcdzmdigOh5tW8/qAAAAAA=">
-                    <source src="static/videos/web-exp1_kick-ref.mp4" type="video/mp4">
-                    <source src="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@dd543ec3ad1ebb5189253f087bdea9f20da8ff11/static/videos/web-exp1_kick-ref.mp4" type="video/mp4">
-                </video>
-                <figcaption><a href="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@51e02537db27e79e51112351e2ba335a7f2e23e8/static/videos/exp1_kick/ref.mp4" aria-label="Open Kick — Reference video">Reference</a></figcaption>
-            </figure>
-            <figure>
-                <video class="experiment-clip" controls playsinline muted loop preload="none" width="360" height="150"
-                       aria-label="Kick — Talos" poster="data:image/webp;base64,UklGRqwBAABXRUJQVlA4IKABAACwEQCdASogAXgAPqlUqE8mJKQiIXVYSMAVCWlu4JBNnMrZ1F9yTGEP/LxeyCeZeL2QTYSuVbMdSCgOR3fhAkitF3hMV1TiEUXS9ZjruyCeaAI6DDqeNe2djuPuDWrOWKlkMeZeL2QTUX5SreCTw2ULy6r4gUGXp0VW8dkOWtrLFjscahsmlFyRz6enzsEpQKDG1y4rCAAA/vap9RNvQyVFJiPlKTLk7dHtfsqUb4ontwYVW7aT+y1vPcM81ile1IlADf8B3g2BaaaRCDxvbRjGbQMLyCBnCLBmUIOZdu/oRgGOWTm27n34T9qDdePok5OuTof8vu4qa9edjIoY1kyKpsGUxc7tNiqW3adpNAvDD14cSpjhWlfnlThAWMpGM+kzJ9Vtu9j3xmZLtypb3M+k/mDYdQahHz00Vn6ry+E3kWb0tAZldzAVB8l32iPC7WjBt/Pi46gEB9+teLwBrwgXqSAtsxrz5I+hSbOPqQMDTN3++kwDuKiv3KA5Fw8OAVYFpveOnOc3eYQtmaiy8BFZ60iE7h0vCX83ZcjTXwAAAA==">
-                    <source src="static/videos/web-exp2_kick-talos.mp4" type="video/mp4">
-                    <source src="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@dd543ec3ad1ebb5189253f087bdea9f20da8ff11/static/videos/web-exp2_kick-talos.mp4" type="video/mp4">
-                </video>
-                <figcaption><a href="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@51e02537db27e79e51112351e2ba335a7f2e23e8/static/videos/exp2_kick/talos.mp4" aria-label="Open Kick — Talos video">Talos</a></figcaption>
-            </figure>
-            <figure>
-                <video class="experiment-clip" controls playsinline muted loop preload="none" width="360" height="150"
-                       aria-label="Kick — Valkyrie" poster="data:image/webp;base64,UklGRnwBAABXRUJQVlA4IHABAABQEgCdASogAXgAPqlUqE6mJSQiIdgIaMAVCWlu3WBpKy+gAYzmS9tFMAtytzJHEMl+czGQ8YvMvm7phgCNSNpbbnv5HP2dFaYyHyaYeRGXtorj1r4ASe/Yh3uR6UWmGvwTsIBunLibSoXqHpWDeHhP1SjAhKv/7jrV43Dr2tnag8W1RCzV9QoKYLX0uuOUUwCR9JgBe2d90is0AAD+9qhcGnpXPUePwe1uY2Ax7modEqVQq6n+NHNls7djrjYPrheD+UaYPNaLUmsvkWCWNPqN0O1Q0w5VPrP0887y6UZdMjpXhK95ls1hoBnXjp1Bk7WSnx2rwxU2fI7UcVphhDj6yeD8SUJYcuKR17u7WwJG4SCI9OSBgC25qlszNbYNfiHCCCM5+z8nFqkkIQXWrAdTqOv/tBvY+vQ4bW41g5WNs+TH4gBavv7GWSJc5UzVDhYND+Gp8N+rU75kGuNaOM9+zyrNahhsYB8cmwL87AAAAA==">
-                    <source src="static/videos/web-exp2_kick-val.mp4" type="video/mp4">
-                    <source src="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@dd543ec3ad1ebb5189253f087bdea9f20da8ff11/static/videos/web-exp2_kick-val.mp4" type="video/mp4">
-                </video>
-                <figcaption><a href="https://cdn.jsdelivr.net/gh/graph-retarget/graph-retarget.github.io@51e02537db27e79e51112351e2ba335a7f2e23e8/static/videos/exp2_kick/val.mp4" aria-label="Open Kick — Valkyrie video">Valkyrie</a></figcaption>
-            </figure>
     </div>
 </section>
 
@@ -740,17 +640,6 @@
 
 <script>
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    // Buffer past the opening title while the visitor reads the project heading.
-    const overview = document.querySelector('#case-video video');
-    if (!navigator.connection?.saveData && 'IntersectionObserver' in window) {
-        const teaser = new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting) return;
-            overview.preload = 'auto';
-            teaser.disconnect();
-        });
-        teaser.observe(overview);
-    }
 
     function synchronizeClips(clips) {
         const tracking = clips[0].closest('#tracking') !== null;
