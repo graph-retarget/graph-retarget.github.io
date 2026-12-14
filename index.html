@@ -159,7 +159,7 @@
                     <p>
                         The paper evaluates five initial targets: G1, H1, Atlas, Oli and Tron1. On the same in-domain reference motions, mean global body position error is 0.0071 m on G1 and 0.012 m on H1, compared with 0.0056 m and 0.014 m for GMR. Graph-Retarget produces lower average joint jerk on both robots.
                     </p>
-                    <p>Clips play silently as you scroll. Select a label to open the MP4 directly.</p>
+                    <p>Clips in each group play in sync. Pause or scrub any clip to control the group.</p>
                 </div>
             </div>
         </div>
@@ -1158,24 +1158,140 @@
 </footer>
 
 <script>
-    if ('IntersectionObserver' in window) {
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const pendingStarts = new WeakMap();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function synchronizeClips(clips) {
+        const visible = new Set();
+        const adjusting = new WeakSet();
+        let leader;
+        let startTimer;
+        let bufferTimer;
+        let syncTimer;
+        let preparing = false;
+
+        function progress(video) {
+            return video.currentTime / video.duration || 0;
+        }
+
+        function align(video, position) {
+            if (!Number.isFinite(video.duration) || video.seeking) return;
+            const gap = Math.abs(progress(video) - position);
+            // Treat opposite sides of a loop boundary as adjacent frames.
+            if (Math.min(gap, 1 - gap) * video.duration > 0.035) {
+                adjusting.add(video);
+                video.currentTime = position * video.duration;
+            }
+        }
+
+        function correctDrift() {
+            if (!leader || leader.seeking || leader.readyState < 2) return;
+            for (const clip of clips) {
+                if (clip !== leader && clip.readyState >= 2 && !clip.paused) {
+                    align(clip, progress(leader));
+                }
+            }
+        }
+
+        function join(clip) {
+            if (!leader || clip.readyState < 2 || !Number.isFinite(leader.duration)) return;
+            // Match the duration of each loop, including clips with an extra frame.
+            const rate = leader.playbackRate * clip.duration / leader.duration;
+            if (Math.abs(clip.playbackRate - rate) > 0.001) clip.playbackRate = rate;
+            if (clip !== leader) align(clip, progress(leader));
+            if (clip.paused) {
+                clip.play().catch(() => {
+                    // Keep native play controls available if the browser blocks autoplay.
+                    if (clip === leader && clip.paused) pauseGroup();
+                });
+            }
+        }
+
+        function startGroup(first) {
+            if (!first || leader) return;
+            preparing = false;
+            clearTimeout(bufferTimer);
+            leader = first;
+            for (const clip of clips) join(clip);
+            syncTimer = setInterval(correctDrift, 150);
+        }
+
+        function pauseGroup() {
+            clearTimeout(startTimer);
+            clearTimeout(bufferTimer);
+            clearInterval(syncTimer);
+            preparing = false;
+            leader = null;
+            for (const clip of clips) clip.pause();
+        }
+
+        function startWhenReady() {
+            if (!preparing) return;
+            const ready = clips.filter(clip => clip.readyState >= 3);
+            if (ready.length === clips.length || !bufferTimer) startGroup(ready[0]);
+        }
+
+        function prepareGroup() {
+            if (leader || preparing) return;
+            preparing = true;
+            for (const clip of clips) clip.preload = 'auto';
+            // A slow source can join the shared timeline after the other clips start.
+            bufferTimer = setTimeout(() => {
+                bufferTimer = null;
+                startWhenReady();
+            }, 6000);
+            startWhenReady();
+        }
+
+        for (const clip of clips) {
+            clip.addEventListener('canplay', () => {
+                if (clip === leader) {
+                    for (const other of clips) join(other);
+                } else if (leader) {
+                    join(clip);
+                } else {
+                    startWhenReady();
+                }
+            });
+            clip.addEventListener('play', () => {
+                if (clip.paused || leader) return;
+                for (const other of clips) other.preload = 'auto';
+                startGroup(clip);
+            });
+            clip.addEventListener('pause', () => {
+                if (leader && clip.paused && !clip.seeking) pauseGroup();
+            });
+            clip.addEventListener('seeking', () => {
+                if (adjusting.has(clip) || !clip.duration) return;
+                for (const other of clips) {
+                    if (other !== clip) align(other, progress(clip));
+                }
+            });
+            clip.addEventListener('seeked', () => adjusting.delete(clip));
+        }
+
+        if (!('IntersectionObserver' in window)) return;
         const observer = new IntersectionObserver(entries => {
-            for (const {target: video, intersectionRatio} of entries) {
-                clearTimeout(pendingStarts.get(video));
-                if (intersectionRatio < 0.2) {
-                    video.pause();
-                    if (video.networkState === video.NETWORK_LOADING) video.load();
-                } else if (!reducedMotion.matches) {
-                    // Skip clips that pass through the viewport during a quick scroll.
-                    pendingStarts.set(video, setTimeout(() => {
-                        video.play().catch(() => {}); // Native controls support manual playback.
-                    }, 180));
+            const wasVisible = visible.size > 0;
+            for (const entry of entries) {
+                if (entry.intersectionRatio >= 0.2) visible.add(entry.target);
+                else visible.delete(entry.target);
+            }
+            if (!wasVisible && visible.size && !reducedMotion.matches) {
+                startTimer = setTimeout(prepareGroup, 180);
+            } else if (wasVisible && !visible.size) {
+                pauseGroup();
+                for (const clip of clips) {
+                    clip.preload = 'none';
+                    if (clip.networkState === clip.NETWORK_LOADING && clip.readyState < 2) clip.load();
                 }
             }
         }, {threshold: 0.2});
-        document.querySelectorAll('.experiment-clip').forEach(video => observer.observe(video));
+        for (const clip of clips) observer.observe(clip);
+    }
+
+    for (const section of document.querySelectorAll('section')) {
+        const clips = [...section.querySelectorAll('.experiment-clip')];
+        if (clips.length) synchronizeClips(clips);
     }
 </script>
 
