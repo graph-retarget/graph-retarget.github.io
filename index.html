@@ -112,16 +112,16 @@
 <section class="hero teaser" id="case-video">
     <div class="container is-max-desktop">
         <div class="hero-body has-text-centered">
-            <video controls playsinline preload="metadata" width="960" height="540"
-                   poster="static/figures/case/robots.png" aria-label="IEEE CASE 2026 project video">
+            <video controls playsinline preload="metadata" width="1280" height="720"
+                   poster="static/figures/front.webp" aria-label="IEEE CASE 2026 project video">
+                <source src="CASE_video.mp4?v=faststart" type="video/mp4">
                 <source src="static/videos/case/overview.mp4" type="video/mp4">
-                <source src="CASE_video.mp4" type="video/mp4">
-                <a href="CASE_video.mp4">Download the CASE video</a>
+                <a href="CASE_video.mp4?v=faststart" download="CASE_video.mp4">Download the CASE video</a>
             </video>
             <h2 class="subtitle has-text-centered">
                 Graph-Retarget transfers reference motions across robots with different skeletons, including humanoids and a biped without arms.
             </h2>
-            <a class="is-size-7" href="CASE_video.mp4">Watch in HD (720p)</a>
+            <a class="is-size-7" href="CASE_video.mp4?v=faststart" download="CASE_video.mp4">Download HD video (720p)</a>
         </div>
     </div>
 </section>
@@ -169,8 +169,8 @@
         <div class="container is-max-desktop">
             <div class="content has-text-centered">
 
-                <a href="static/figures/case/framework.png">
-                    <img src="static/figures/case/framework.png" width="1840" height="800" loading="lazy" decoding="async"
+                <a href="static/figures/framework.png" aria-label="Open the full-resolution framework diagram">
+                    <img src="static/figures/framework.png" width="4605" height="2061" loading="lazy" decoding="async"
                          alt="A reference motion encoder conditions a denoising transformer on the source and target skeleton graphs.">
                 </a>
             </div>
